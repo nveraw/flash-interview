@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f5ff;
+  --card-front: #fff1f6;
+  --card-back: #ffeef3;
+  --text: #2e2e3a;
+
+  /* --button: #a8d8ff; */
+  --button: #ddd3ff;
+  --accent: #ffc6d9;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #1f1c2e;
+    --card-front: #2b2742;
+    --card-back: #3b345c;
+    --text: #f4f4f8;
+
+    /* --button: #7dd3fc; */
+    --button: #a78bfa;
+    --accent: #f9a8d4;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+
+  .card {
+    background: var(--card-front);
+
+    &.flipped {
+      background: var(--card-back);
+    }
+  }
+
+  button {
+    background-color: var(--button);
+  }
+}
