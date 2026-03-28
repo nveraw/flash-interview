@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import Flashcard from "./flashcard";
+import FlashcardDeck from "../components/FlashcardDeck";
 
 export default function Home() {
   const [topic, setTopic] = useState("");
 
   return (
-    <main>
+    <main className="max-w-5xl w-full mx-auto px-6">
       <form
         className="flex items-center p-4 gap-2"
         onSubmit={(e) => {
@@ -29,10 +29,7 @@ export default function Home() {
           Submit
         </button>
       </form>
-      <Flashcard
-        question="What is React?"
-        answer="A JavaScript library for building user interfaces."
-      />
+      <FlashcardDeck />
     </main>
   );
 }
