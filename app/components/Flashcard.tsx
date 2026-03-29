@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from "react";
-import "./flashcard.css";
 
 export default function Flashcard({
   question,
@@ -10,7 +9,7 @@ export default function Flashcard({
   question: string;
   answer: string;
   hints?: string[];
-  className: string;
+  className?: string;
 }) {
   const [flipped, setFlipped] = useState(false);
 
@@ -25,13 +24,13 @@ export default function Flashcard({
   return (
     <div
       onClick={() => setFlipped(!flipped)}
-      className={`group card${flipped ? " flipped rotate-y-180" : ""} shadow-xl rounded-4xl p-6 cursor-pointer transform-3d transition-transform duration-700 aspect-4/3  ${className}`}
+      className={`group card ${flipped ? "flipped rotate-y-180 bg-(--secondary)" : "bg-(--primary)"} shadow-xl rounded-4xl p-6 cursor-pointer transform-3d transition-transform duration-700 ${className}`}
       data-testid="flashcard"
       role="button"
       aria-label={flipped ? "Click to see question" : "Click to reveal answer"}
     >
       <div className="inner backface-hidden group-[.flipped]:rotate-y-180 flex flex-col h-full">
-        <div className="flex flex-1 items-center justify-center text-center">
+        <div className="text-2xl md:text-3xl font-bold flex flex-1 items-center justify-center">
           {flipped ? answer : question}
         </div>
         <FlashcardFooter hints={hints} flipped={flipped} />
@@ -53,7 +52,7 @@ function FlashcardFooter({
   const buttonStyle = "flex gap-2 p-[10px] scale-75";
 
   const showHint = useCallback(() => {
-    if (flipped && hasHints && revealedHints < hints.length) {
+    if (!flipped && hasHints && revealedHints < hints.length) {
       setRevealedHints((prev) => prev + 1);
     }
   }, [flipped, hasHints, hints.length, revealedHints]);
@@ -68,12 +67,12 @@ function FlashcardFooter({
 
   return (
     <div className="mt-8 flex flex-col gap-2">
-      {flipped && hasHints ? (
+      {!flipped && hasHints ? (
         <div className="flex flex-wrap gap-2">
           {hints.slice(0, revealedHints).map((hint, i) => (
             <div
               key={hint}
-              className="bg-zinc-200 px-4 py-2 rounded-xl text-sm font-medium animate-in fade-in slide-in-from-bottom-2"
+              className="bg-(--secondary) px-4 py-2 rounded-xl text-sm font-medium animate-in fade-in slide-in-from-bottom-2"
             >
               Hint {i + 1}: {hint}
             </div>
@@ -83,7 +82,7 @@ function FlashcardFooter({
         <div className="h-[36px]" />
       )}
       <div className="flex justify-between">
-        {flipped && hasHints ? (
+        {!flipped && hasHints ? (
           <button
             role="button"
             disabled={revealedHints === hints.length}

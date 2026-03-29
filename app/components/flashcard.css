@@ -1,7 +1,0 @@
-.card {
-  background: var(--card-front);
-
-  &.flipped {
-    background: var(--card-back);
-  }
-}
