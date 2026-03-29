@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import useTopic from "../hooks/useDeck";
-import FlashCard from "./Card";
+import FlashCard from "./FlashCard";
 import LoadingCard from "./LoadingCard";
 
 export default function FlashDeck({ topic }: { topic: string }) {

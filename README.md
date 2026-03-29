@@ -1,10 +1,7 @@
-# Interview Flashcard
+# Q&A Flashcard
 
-A study tool for preparing technical interviews with interactive flashcards.
-
-## Features
-
-- AI Quiz mode with instant feedback
+A study tool for testing any knowledge with interactive flashcards.
+An AI-powered flashcard generator built with Next.js. Enter any topic, get study cards with full keyboard navigation.
 
 ## Installation
 
@@ -22,5 +19,4 @@ npm start
 
 1. Fill in topic to study
 2. Let AI generate the question and answer
-3. Use quiz mode to practice
-4. Review performance metrics
+3. Use quiz to practice

@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 
 export default function useTopic(topic: string) {
   return useQuery({
-    queryKey: ["interview-topic"],
+    queryKey: ["flashcard-topic"],
     queryFn: async () => {
       const response = await fetch("/api/flashcards", {
         method: "POST",
