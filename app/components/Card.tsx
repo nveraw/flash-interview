@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 
-export default function Flashcard({
+export default function FlashCard({
   question,
   answer,
   hints = [],
@@ -25,7 +25,7 @@ export default function Flashcard({
     <div
       onClick={() => setFlipped(!flipped)}
       className={`group card ${flipped ? "flipped rotate-y-180 bg-(--secondary)" : "bg-(--primary)"} shadow-xl rounded-4xl p-6 cursor-pointer transform-3d transition-transform duration-700 ${className}`}
-      data-testid="flashcard"
+      data-testid="flashCard"
       role="button"
       aria-label={flipped ? "Click to see question" : "Click to reveal answer"}
     >
@@ -33,13 +33,13 @@ export default function Flashcard({
         <div className="text-2xl md:text-3xl font-bold flex flex-1 items-center justify-center">
           {flipped ? answer : question}
         </div>
-        <FlashcardFooter hints={hints} flipped={flipped} />
+        <FlashCardFooter hints={hints} flipped={flipped} />
       </div>
     </div>
   );
 }
 
-function FlashcardFooter({
+function FlashCardFooter({
   hints = [],
   flipped,
 }: {

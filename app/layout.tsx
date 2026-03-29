@@ -27,7 +27,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased h-screen w-screen`}
       >
-        <main className="min-w-[300px] max-w-5xl w-full h-full overflow-auto mx-auto px-1 sm:px-6 flex flex-col items-center justify-center">
+        <main className="min-w-[300px] max-w-5xl w-full h-full overflow-auto mx-auto px-4 sm:px-6 flex flex-col items-center justify-center">
           {children}
         </main>
       </body>

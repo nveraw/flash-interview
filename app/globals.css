@@ -1,10 +1,22 @@
 @import "tailwindcss";
 
+@theme {
+  --animate-progress-loading: progressLoad 2s infinite;
+  @keyframes progressLoad {
+    100% {
+      background-size: 100%;
+    }
+  }
+}
+
 :root {
   --background: #f7f5ff;
   --primary: #ffeef3;
   --secondary: #fddde7;
   --text: #2e2e3a;
+  --surface-primary: #366194;
+  /* --surface-secondary: #90b8f2; */
+  --surface-secondary: #eaeff2;
 
   /* --button: #a8d8ff; */
   --button: #ddd3ff;
