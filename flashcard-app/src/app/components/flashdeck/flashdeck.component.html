@@ -1,0 +1,57 @@
+@if (!data) {
+  @if (error) {
+    <div
+      role="alert"
+      class="flex gap-3 fixed top-4 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl text-sm font-medium bg-red-200 text-red-900"
+      data-testid="error-message"
+    >
+      <div class="my-auto">⚠</div>
+      {{ error.message }}
+    </div>
+  } @else {
+    <app-loading [topic]="topic()" />
+  }
+} @else {
+  <div class="relative flex gap-8 w-full h-full items-center">
+    <button [disabled]="current <= 0" [class]="'hidden md:block ' + buttonStyle" (click)="goPrev()">
+      ←
+    </button>
+    <div class="h-full flex flex-col justify-around mx-auto max-w-2xl w-full flex-1 py-3">
+      <div class="flex flex-col items-center mb-12">
+        <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight mb-6">
+          {{ data.topic }}
+        </h1>
+        <div class="w-full max-w-md bg-[#eaeff2] rounded-full h-2 mb-2">
+          <div
+            class="bg-linear-to-r from-(--surface-primary) to-(--surface-secondary) h-2 rounded-full w-2/3 shadow-sm shadow-primary/20"
+          ></div>
+        </div>
+        <span class="text-xs font-bold tracking-widest uppercase">
+          {{ current + 1 }} of {{ cards.length }} Cards
+        </span>
+      </div>
+      @if (currentCard) {
+        <app-flashcard
+          class="aspect-4/3 md:aspect-auto md:flex-1"
+          [question]="currentCard.question"
+          [answer]="currentCard.answer"
+          [hints]="currentHints"
+        />
+      }
+      <div class="mt-5 flex md:hidden items-center justify-between">
+        <button [disabled]="current <= 0" [class]="buttonStyle" (click)="goPrev()">←</button>
+        <button [disabled]="current > cards.length - 1" [class]="buttonStyle" (click)="goNext()">
+          →
+        </button>
+      </div>
+      <p class="mt-5 text-xs text-center opacity-60">Use ← → arrow keys to navigate</p>
+    </div>
+    <button
+      [disabled]="current > cards.length - 1"
+      [class]="'hidden md:block ' + buttonStyle"
+      (click)="goNext()"
+    >
+      →
+    </button>
+  </div>
+}

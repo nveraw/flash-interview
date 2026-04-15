@@ -19,7 +19,7 @@ builder.Services.AddHttpClient<IFlashcardService, FlashcardService>(client =>
 // CORS — allow the React dev server and any production origin you configure
 var allowedOrigins = builder.Configuration
     .GetSection("Cors:AllowedOrigins")
-    .Get<string[]>() ?? ["http://localhost:3000"];
+    .Get<string[]>() ?? ["http://localhost:3000", "http://localhost:4200"];
 
 builder.Services.AddCors(options =>
 {

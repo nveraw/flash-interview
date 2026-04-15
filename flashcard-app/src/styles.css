@@ -1,0 +1,42 @@
+@import 'tailwindcss';
+
+@theme {
+  --animate-progress-loading: progressLoad 2s infinite;
+  @keyframes progressLoad {
+    100% {
+      background-size: 100%;
+    }
+  }
+}
+
+:root {
+  --background: #f7f5ff;
+  --primary: #ffeef3;
+  --secondary: #fddde7;
+  --text: #2e2e3a;
+  --surface-primary: #366194;
+  --surface-accent: #90b8f2;
+  --surface-secondary: #eaeff2;
+
+  /* --button: #a8d8ff; */
+  --button: #ddd3ff;
+  --accent: #ffc6d9;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #1f1c2e;
+    --primary: #2b2742;
+    --secondary: #3b345c;
+    --text: #f4f4f8;
+
+    /* --button: #7dd3fc; */
+    --button: #a78bfa;
+    --accent: #f9a8d4;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+}

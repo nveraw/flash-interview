@@ -1,0 +1,20 @@
+<div
+  (click)="toggleFlip()"
+  [class]="
+    'group card ' +
+    (flipped ? 'flipped rotate-y-180 bg-secondary' : 'bg-primary') +
+    ' shadow-xl rounded-4xl p-6 cursor-pointer transform-3d transition-transform duration-700 ' +
+    className()
+  "
+  data-testid="flashCard"
+  role="button"
+  [attr.aria-label]="flipped ? 'Click to see question' : 'Click to reveal answer'"
+>
+  <div class="inner backface-hidden flex flex-col h-full" [class.rotate-y-180]="flipped">
+    <div class="text-2xl md:text-3xl font-bold flex flex-1 items-center justify-center">
+      {{ flipped ? answer() : question() }}
+    </div>
+
+    <app-flashcard-footer [hints]="hints()" [flipped]="flipped" />
+  </div>
+</div>
